@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#061429">
+  <title>مدار الماء — متتبع الترطيب</title>
+  <style>
+    :root{--ink:#eefaff;--muted:#8bb9ca;--cyan:#54d8ff;--blue:#3478ff;--violet:#8c6cff;--green:#55e4b1;--panel:rgba(9,31,55,.72);--line:rgba(150,221,244,.16)}
+    *{box-sizing:border-box}html{color-scheme:dark}body{margin:0;min-height:100vh;font-family:"Segoe UI",Tahoma,Arial,sans-serif;color:var(--ink);background:#020916;overflow-x:hidden}
+    body:before{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(circle at 78% 12%,rgba(52,120,255,.25),transparent 35%),radial-gradient(circle at 12% 88%,rgba(140,108,255,.18),transparent 36%),linear-gradient(145deg,#020713,#061429 52%,#030a16)}
+    body:after{content:"";position:fixed;inset:0;z-index:-1;opacity:.28;background-image:radial-gradient(#dff9ff 1px,transparent 1px);background-size:44px 44px;mask-image:linear-gradient(to bottom,#000,transparent 85%)}
+    button,input{font:inherit}.shell{width:min(1120px,100%);margin:auto;padding:28px}.app{min-height:680px;border:1px solid var(--line);border-radius:30px;background:linear-gradient(145deg,rgba(7,23,43,.9),rgba(5,17,34,.72));box-shadow:0 35px 100px rgba(0,0,0,.55),inset 0 1px rgba(255,255,255,.05);backdrop-filter:blur(24px);overflow:hidden;position:relative}
+    .app:before{content:"";position:absolute;width:520px;height:520px;border:1px solid rgba(84,216,255,.1);border-radius:50%;left:-260px;top:-260px;box-shadow:0 0 0 80px rgba(84,216,255,.025),0 0 0 160px rgba(84,216,255,.015)}
+    .screen{display:none;position:relative;z-index:1}.screen.active{display:block;animation:rise .45s ease both}@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+    .setup{padding:clamp(24px,5vw,64px);display:grid!important;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;min-height:680px}.setup:not(.active){display:none!important}
+    .eyebrow{color:var(--cyan);font-weight:700;letter-spacing:.12em;font-size:12px}.hero h1{font-size:clamp(42px,7vw,76px);line-height:.98;margin:16px 0 22px;max-width:650px}.hero h1 span{color:transparent;background:linear-gradient(90deg,var(--cyan),#a9edff,var(--violet));background-clip:text}.hero p{color:var(--muted);font-size:17px;line-height:1.9;max-width:560px}.orb{width:118px;height:118px;margin-top:42px;border-radius:50%;position:relative;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#c7f5ff 0 5%,var(--cyan) 20%,var(--blue) 65%,#16327b);box-shadow:0 0 60px rgba(84,216,255,.36);animation:float 4s ease-in-out infinite}.orb:after{content:"";position:absolute;inset:-16px;border:1px solid rgba(84,216,255,.25);border-radius:50%}@keyframes float{50%{transform:translateY(-10px)}}
+    .panel{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:24px;box-shadow:0 22px 50px rgba(0,0,0,.25)}.panel h2{font-size:18px;margin:0 0 22px}.field{margin:20px 0}.field-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;color:var(--muted);font-size:13px}.value{color:var(--ink);font-weight:700;font-size:15px}.field input{width:100%;accent-color:var(--cyan)}.summary{display:flex;align-items:center;justify-content:space-between;background:rgba(84,216,255,.08);border:1px solid rgba(84,216,255,.14);padding:15px;border-radius:16px;margin:24px 0}.summary strong{font-size:27px;color:var(--cyan)}
+    .times{display:flex;gap:8px;flex-wrap:wrap}.chip{border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--muted);border-radius:999px;padding:7px 11px;cursor:pointer;transition:.2s}.chip:hover,.chip:focus-visible{border-color:var(--cyan);color:var(--ink)}.chip[aria-pressed="true"]{background:rgba(84,216,255,.14);border-color:var(--cyan);color:var(--cyan)}
+    .primary,.ghost{border:0;cursor:pointer;border-radius:15px;padding:14px 20px;font-weight:700}.primary{width:100%;margin-top:22px;color:#03121d;background:linear-gradient(110deg,var(--cyan),#86e6ff);box-shadow:0 12px 28px rgba(84,216,255,.2)}.primary:hover{filter:brightness(1.08)}.ghost{background:rgba(255,255,255,.05);border:1px solid var(--line);color:var(--muted)}
+    .tracker{padding:clamp(20px,4vw,44px)}.topbar{display:flex;align-items:center;gap:14px;margin-bottom:32px}.brand{font-size:20px;font-weight:800}.streak{margin-inline-start:auto;color:#ffcd70;background:rgba(255,205,112,.08);border:1px solid rgba(255,205,112,.18);padding:9px 14px;border-radius:999px;font-size:13px}
+    .dash{display:grid;grid-template-columns:1.2fr .8fr;gap:22px}.main-card,.side-card{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:26px}.main-card{min-height:430px;display:flex;flex-direction:column}.date{color:var(--muted);font-size:13px}.big-number{font-size:clamp(72px,12vw,126px);font-weight:750;line-height:1;margin:26px 0 0;letter-spacing:-.06em}.big-number span{font-size:20px;color:var(--muted);letter-spacing:0}.track{height:10px;background:rgba(255,255,255,.06);border-radius:99px;overflow:hidden;margin:24px 0 12px}.fill{height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--cyan));border-radius:inherit;transition:width .45s ease}.meta{display:flex;justify-content:space-between;color:var(--muted);font-size:13px}.cups{display:grid;grid-template-columns:repeat(auto-fit,minmax(48px,1fr));gap:10px;margin-top:auto;padding-top:34px}.cup{height:64px;border-radius:10px 10px 16px 16px;border:1px solid var(--line);background:rgba(255,255,255,.025);cursor:pointer;position:relative;overflow:hidden}.cup:before{content:"";position:absolute;inset:auto 0 0;height:0;background:linear-gradient(#62deff,#236be7);transition:.3s}.cup.filled:before{height:78%}.cup.filled{border-color:rgba(84,216,255,.7);box-shadow:0 8px 24px rgba(84,216,255,.12)}.cup:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+    .side-card h3{margin:0 0 20px}.week{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;align-items:end;height:180px}.day{text-align:center;color:var(--muted);font-size:11px}.bar{height:120px;border-radius:9px;background:rgba(255,255,255,.04);position:relative;overflow:hidden;margin-bottom:8px}.bar i{position:absolute;inset:auto 0 0;background:linear-gradient(var(--cyan),var(--blue));border-radius:inherit;height:0;transition:.45s}.day.today{color:var(--cyan)}.schedule{margin-top:30px}.schedule-row{display:flex;align-items:center;gap:11px;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.06);font-size:13px;color:var(--muted)}.dot{width:8px;height:8px;border-radius:50%;background:#4b6573}.schedule-row.done{color:var(--green)}.schedule-row.done .dot{background:var(--green);box-shadow:0 0 12px var(--green)}.schedule-row span:last-child{margin-inline-start:auto}
+    .toast{position:fixed;inset:auto 50% 28px auto;transform:translateX(50%) translateY(20px);opacity:0;background:#e9fbff;color:#062133;padding:12px 18px;border-radius:999px;font-weight:700;transition:.3s;z-index:10;pointer-events:none}.toast.show{opacity:1;transform:translateX(50%)}
+    @media(max-width:800px){.shell{padding:12px}.app{border-radius:22px}.setup{grid-template-columns:1fr;gap:30px}.orb{display:none}.dash{grid-template-columns:1fr}.topbar .brand{display:none}.week{height:150px}.bar{height:92px}}
+    @media(max-width:430px){.setup,.tracker{padding:20px}.hero h1{font-size:42px}.panel,.main-card,.side-card{padding:18px}.cups{grid-template-columns:repeat(5,1fr)}.big-number{font-size:76px}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+  </style>
+</head>
+<body>
+<main class="shell"><div class="app">
+  <section id="setup" class="screen setup active" aria-labelledby="setup-title">
+    <div class="hero"><div class="eyebrow">مدار الماء · رفيق الترطيب اليومي</div><h1 id="setup-title">اجعل شرب الماء <span>طقساً جميلاً.</span></h1><p>حدّد هدفك، وزّع أكوابك على اليوم، ثم تابع تقدّمك في لوحة هادئة تحفظ إنجازك تلقائياً.</p><div class="orb" aria-hidden="true">💧</div></div>
+    <div class="panel"><h2>تهيئة رحلتك</h2>
+      <div class="field"><div class="field-head"><label for="goal">الهدف اليومي</label><output class="value" id="goalValue">2.5 لتر</output></div><input id="goal" type="range" min="1" max="5" step="0.25" value="2.5"></div>
+      <div class="field"><div class="field-head"><label for="cupSize">حجم الكوب</label><output class="value" id="cupValue">250 مل</output></div><input id="cupSize" type="range" min="150" max="500" step="50" value="250"></div>
+      <div class="summary"><span>هدف اليوم</span><div><strong id="cupsNeeded">10</strong> أكواب</div></div>
+      <div class="field-head"><span>مواعيد التذكير</span><span id="timeCount">0 محدد</span></div><div class="times" id="times"></div>
+      <button class="primary" id="launch">ابدأ المتابعة ←</button>
+    </div>
+  </section>
+  <section id="tracker" class="screen tracker" aria-labelledby="tracker-title">
+    <div class="topbar"><button class="ghost" id="back">الإعدادات</button><div class="brand" id="tracker-title">مدار الماء</div><div class="streak">✦ سلسلة <span id="streak">0</span> أيام</div></div>
+    <div class="dash"><article class="main-card"><div class="date" id="todayLabel"></div><div class="big-number"><span id="consumedMl">0</span><span> مل</span></div><div class="track" role="progressbar" id="progress" aria-valuemin="0" aria-valuemax="100"><div class="fill" id="progressFill"></div></div><div class="meta"><span id="progressText">0٪ مكتمل</span><span id="remainingText"></span></div><div class="cups" id="cups"></div></article>
+      <aside class="side-card"><h3>نبض الأسبوع</h3><div class="week" id="week"></div><div class="schedule"><h3>إيقاع اليوم</h3><div id="schedule"></div></div></aside></div>
+  </section>
+</div></main><div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+  const TIMES=['07:00','09:00','11:00','13:00','15:00','17:00','19:00','21:00'];
+  const DAYS=['أحد','إثن','ثلا','أرب','خمي','جمع','سبت'];
+  const $=s=>document.querySelector(s); let state={goal:2.5,cup:250,times:[],week:Array(7).fill(0)};
+  try{const saved=JSON.parse(localStorage.getItem('waterOrbit')||'null');if(saved)state={...state,...saved}}catch(e){}
+  const today=new Date().getDay(); const save=()=>localStorage.setItem('waterOrbit',JSON.stringify(state));
+  const needed=()=>Math.max(1,Math.ceil(state.goal*1000/state.cup));
+  function hydrateSetup(){ $('#goal').value=state.goal;$('#cupSize').value=state.cup;$('#goalValue').textContent=state.goal+' لتر';$('#cupValue').textContent=state.cup+' مل';$('#cupsNeeded').textContent=needed();$('#timeCount').textContent=state.times.length+' محدد';document.querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed',state.times.includes(b.dataset.time)))}
+  TIMES.forEach(t=>{const b=document.createElement('button');b.className='chip';b.type='button';b.dataset.time=t;b.textContent=t;b.setAttribute('aria-pressed','false');b.onclick=()=>{state.times=state.times.includes(t)?state.times.filter(x=>x!==t):[...state.times,t].sort();save();hydrateSetup()};$('#times').append(b)});
+  $('#goal').oninput=e=>{state.goal=+e.target.value;save();hydrateSetup()};$('#cupSize').oninput=e=>{state.cup=+e.target.value;save();hydrateSetup()};
+  function show(id){document.querySelectorAll('.screen').forEach(x=>x.classList.remove('active'));$('#'+id).classList.add('active');window.scrollTo({top:0,behavior:'smooth'})}
+  function autoTimes(){if(state.times.length)return;const n=Math.min(needed(),TIMES.length);state.times=TIMES.filter((_,i)=>i<n);save()}
+  $('#launch').onclick=()=>{autoTimes();render();show('tracker')};$('#back').onclick=()=>{hydrateSetup();show('setup')};
+  function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.classList.remove('show'),1800)}
+  function render(){const count=Math.min(state.week[today]||0,needed()),pct=Math.min(100,Math.round(count/needed()*100));$('#todayLabel').textContent=new Intl.DateTimeFormat('ar',{weekday:'long',day:'numeric',month:'long'}).format(new Date());$('#consumedMl').textContent=(count*state.cup).toLocaleString('ar');$('#progressFill').style.width=pct+'%';$('#progress').setAttribute('aria-valuenow',pct);$('#progressText').textContent=pct+'٪ مكتمل';$('#remainingText').textContent=count>=needed()?'اكتمل الهدف ✦':'متبقي '+(needed()-count)+' أكواب';$('#streak').textContent=calcStreak();
+    $('#cups').innerHTML='';for(let i=0;i<needed();i++){const b=document.createElement('button');b.className='cup'+(i<count?' filled':'');b.type='button';b.setAttribute('aria-label','الكوب '+(i+1)+(i<count?'، مكتمل':''));b.onclick=()=>{const was=state.week[today];state.week[today]=was===i+1?i:i+1;save();render();if(state.week[today]===needed())toast('أحسنت — اكتمل هدف اليوم ✦')};$('#cups').append(b)}
+    $('#week').innerHTML='';DAYS.forEach((d,i)=>{const p=Math.min(100,Math.round((state.week[i]||0)/needed()*100));const el=document.createElement('div');el.className='day'+(i===today?' today':'');el.innerHTML='<div class="bar"><i style="height:'+p+'%"></i></div><span>'+d+'</span>';$('#week').append(el)});
+    $('#schedule').innerHTML='';state.times.slice(0,needed()).forEach((t,i)=>{const done=i<count;const r=document.createElement('div');r.className='schedule-row'+(done?' done':'');r.innerHTML='<i class="dot"></i><span>الكوب '+(i+1)+'</span><span>'+t+(done?' · تم':'')+'</span>';$('#schedule').append(r)});
+  }
+  function calcStreak(){let s=0;for(let i=today;i>=0;i--){if((state.week[i]||0)>=needed())s++;else if(i!==today)break}return s}
+  hydrateSetup();
+</script>
+</body></html>
